@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Viewer - Repository Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-github"></i> GitHub Profile Viewer
+            </a>
+            <div>
+                <a id="backToRepos" href="#" class="btn btn-outline-light btn-sm me-2">
+                    <i class="bi bi-arrow-left"></i> Back to Repositories
+                </a>
+                <a href="index.html" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-search"></i> New Search
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div id="loadingSpinner" class="text-center my-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div id="repositoryContent" class="d-none">
+            <!-- Repository Header -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h1 class="mb-2">
+                                <i class="bi bi-book-fill"></i> <span id="repoName"></span>
+                            </h1>
+                            <p class="text-muted mb-0">
+                                by <a id="ownerLink" href="#" class="text-decoration-none"></a>
+                            </p>
+                        </div>
+                        <div>
+                            <a id="githubLink" href="#" target="_blank" class="btn btn-primary">
+                                <i class="bi bi-github"></i> View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                    <p id="repoDescription" class="lead"></p>
+                    <div id="repoTopics" class="d-flex flex-wrap gap-2 mb-3"></div>
+                    <div class="d-flex flex-wrap gap-3">
+                        <span id="repoLanguage" class="badge"></span>
+                        <span id="repoLicense" class="text-muted"></span>
+                        <span id="repoUpdated" class="text-muted"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repository Stats -->
+            <div class="row mb-4">
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-star-fill text-warning fs-1"></i>
+                            <h3 id="starsCount" class="mt-2 mb-0"></h3>
+                            <p class="text-muted mb-0">Stars</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-bezier2 text-info fs-1"></i>
+                            <h3 id="forksCount" class="mt-2 mb-0"></h3>
+                            <p class="text-muted mb-0">Forks</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-eye-fill text-success fs-1"></i>
+                            <h3 id="watchersCount" class="mt-2 mb-0"></h3>
+                            <p class="text-muted mb-0">Watchers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-exclamation-circle-fill text-danger fs-1"></i>
+                            <h3 id="issuesCount" class="mt-2 mb-0"></h3>
+                            <p class="text-muted mb-0">Open Issues</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repository Details -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="bi bi-info-circle-fill"></i> Repository Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <strong>Default Branch:</strong> <span id="defaultBranch" class="badge bg-secondary"></span>
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Created:</strong> <span id="createdDate"></span>
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Last Updated:</strong> <span id="updatedDate"></span>
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Size:</strong> <span id="repoSize"></span>
+                                </li>
+                                <li class="mb-2" id="homepageContainer" class="d-none">
+                                    <strong>Homepage:</strong> <a id="homepage" href="#" target="_blank"></a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="bi bi-gear-fill"></i> Repository Settings</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2">
+                                    <i id="visibilityIcon" class="bi"></i> <span id="visibility"></span>
+                                </li>
+                                <li class="mb-2" id="forkInfo" class="d-none">
+                                    <i class="bi bi-bezier2"></i> Forked from <a id="parentRepo" href="#"></a>
+                                </li>
+                                <li class="mb-2">
+                                    <i id="hasIssuesIcon" class="bi"></i> <span id="hasIssues"></span>
+                                </li>
+                                <li class="mb-2">
+                                    <i id="hasWikiIcon" class="bi"></i> <span id="hasWiki"></span>
+                                </li>
+                                <li class="mb-2">
+                                    <i id="hasDownloadsIcon" class="bi"></i> <span id="hasDownloads"></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="card shadow-sm mb-4" id="languagesCard">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-code-slash"></i> Languages</h5>
+                </div>
+                <div class="card-body">
+                    <div id="languagesList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="alert alert-danger d-none" role="alert"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/repository.js" type="module"></script>
+</body>
+</html>

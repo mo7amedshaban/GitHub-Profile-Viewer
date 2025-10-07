@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Profile Viewer - Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-github"></i> GitHub Profile Viewer
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-search"></i> New Search
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div id="loadingSpinner" class="text-center my-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+        <div id="profileContent" class="d-none">
+            <!-- User Profile Header -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-3 text-center">
+                            <img id="userAvatar" src="" alt="User Avatar" class="rounded-circle img-fluid mb-3" style="max-width: 200px;">
+                        </div>
+                        <div class="col-md-9">
+                            <h1 id="userName" class="mb-2"></h1>
+                            <p id="userLogin" class="text-muted mb-2"></p>
+                            <p id="userBio" class="mb-3"></p>
+                            <div class="d-flex flex-wrap gap-3 mb-3">
+                                <span id="userLocation" class="text-muted"></span>
+                                <span id="userEmail" class="text-muted"></span>
+                                <span id="userBlog" class="text-muted"></span>
+                                <span id="userTwitter" class="text-muted"></span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-people-fill"></i> <span id="followersCount"></span> Followers
+                                </span>
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-person-fill"></i> <span id="followingCount"></span> Following
+                                </span>
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-book-fill"></i> <span id="reposCount"></span> Repositories
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-book-fill text-primary fs-1"></i>
+                            <h3 id="statsRepos" class="mt-2 mb-0"></h3>
+                            <p class="text-muted mb-0">Public Repositories</p>
+                            <div class="progress mt-3" style="height: 10px;">
+                                <div id="reposProgress" class="progress-bar bg-primary" role="progressbar" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-people-fill text-success fs-1"></i>
+                            <h3 id="statsFollowers" class="mt-2 mb-0"></h3>
+                            <p class="text-muted mb-0">Followers</p>
+                            <div class="progress mt-3" style="height: 10px;">
+                                <div id="followersProgress" class="progress-bar bg-success" role="progressbar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-star-fill text-warning fs-1"></i>
+                            <h3 id="statsGists" class="mt-2 mb-0"></h3>
+                            <p class="text-muted mb-0">Public Gists</p>
+                            <div class="progress mt-3" style="height: 10px;">
+                                <div id="gistsProgress" class="progress-bar bg-warning" role="progressbar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <a id="reposLink" href="#" class="btn btn-outline-primary btn-lg w-100">
+                                <i class="bi bi-book-fill"></i><br>
+                                View Repositories
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <a id="followersLink" href="#" class="btn btn-outline-success btn-lg w-100">
+                                <i class="bi bi-people-fill"></i><br>
+                                View Followers
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a id="githubLink" href="#" target="_blank" class="btn btn-outline-dark btn-lg w-100">
+                                <i class="bi bi-github"></i><br>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="alert alert-danger d-none" role="alert"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/profile.js" type="module"></script>
+</body>
+</html>
